@@ -31,6 +31,7 @@ whole jStore repository: in Obtainium add an app, pick the source
 | App | What it is | Source |
 | --- | --- | --- |
 | Tessera | Home screen with stable folders, drawer tabs, hidden tabs and themed icons | [Jacksoor/Tessera](https://github.com/Jacksoor/Tessera) · [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Jacksoor/Tessera) |
+| File Traveler | File manager for local storage, SFTP, FTP(S), SMB and WebDAV, based on Voyager | [Jacksoor/Traveler](https://github.com/Jacksoor/Traveler) · [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Jacksoor/Traveler) |
 
 ## Same app, same signature
 

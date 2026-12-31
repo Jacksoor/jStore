@@ -18,3 +18,8 @@ apps:
     asset: tessera-v*.apk
     fastlane: fastlane/metadata/android
     keep: 3
+  - id: de.jacksoor.traveler
+    repo: Jacksoor/Traveler
+    asset: traveler-v*-universal.apk
+    fastlane: fastlane/metadata/android
+    keep: 3

@@ -1,0 +1,17 @@
+# Name, summary, description, icon, screenshots and changelogs come from the
+# app repo's fastlane folder (see apps.yml); don't duplicate them here.
+Categories:
+  - File Manager
+  - System
+License: GPL-3.0-only
+AuthorName: Jacksoor
+WebSite: https://github.com/Jacksoor/Traveler
+SourceCode: https://github.com/Jacksoor/Traveler
+IssueTracker: https://github.com/Jacksoor/Traveler/issues
+Changelog: https://github.com/Jacksoor/Traveler/releases
+
+# Only APKs signed with Traveler's own release key are published.
+AllowedAPKSigningKeys: 622a26ce3c0872a72a195a998a8318fc27559337097e0b316ce1381e130fe94c
+
+AutoUpdateMode: None
+UpdateCheckMode: None
