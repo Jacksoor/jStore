@@ -342,9 +342,9 @@ PAGE = """<!doctype html>
   .chip:focus-visible { border-radius:999px; }
 
   /* 3D cover tilt: the script sets --rx, --ry (degrees) and --gx, --gy (centre of the soft light spot);
-     while the page scrolls, --srx (a slight sway) and --sg (how much of the light shows). */
+     while the page scrolls, --srx, --sry, --ss (sway, twist, swell) and --sg (how much of the light shows). */
   .tilt { position:relative; flex:none; width:80px; height:80px; border-radius:22%; overflow:hidden;
-          transform:perspective(420px) translateY(var(--lift, 0)) rotateX(calc(var(--rx, 0deg) + var(--srx, 0deg))) rotateY(var(--ry, 0deg)) scale(var(--sc, 1));
+          transform:perspective(420px) translateY(var(--lift, 0)) rotateX(calc(var(--rx, 0deg) + var(--srx, 0deg))) rotateY(calc(var(--ry, 0deg) + var(--sry, 0deg))) scale(calc(var(--sc, 1) + var(--ss, 0)));
           transition:transform .65s cubic-bezier(.34,1.56,.64,1), box-shadow .45s ease;
           box-shadow:0 8px 18px -8px rgba(15,23,42,.45);
           touch-action:pan-y; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;
@@ -526,30 +526,40 @@ PAGE = """<!doctype html>
     el.addEventListener("contextmenu", e => { if (on || timer) e.preventDefault(); });
   }
 
-  // While the page scrolls, the icons sway very slightly with its speed and spring back once it
-  // stops: a hint that they can be tilted.
+  // While the page scrolls, the icons swing in 3D: they lean with the scroll speed, tip towards the
+  // middle of the screen by where they are, twist a little each their own way, and spring back once
+  // the page stops. A hint that they can be tilted.
   if (!still.matches) {
-    const icons = [...document.querySelectorAll(".tilt")], root = document.documentElement, SWAY = 6;
+    const icons = [...document.querySelectorAll(".tilt")], root = document.documentElement;
+    const SWAY = 14, POS = 7, TWIST = 5;
     let lastY = scrollY, lastT = 0, v = 0, raf = 0, idle = 0;
     const sway = () => {
       raf = 0;
       const now = performance.now(), y = scrollY;
       if (lastT) v = v * .6 + ((y - lastY) / Math.max(8, now - lastT)) * .4;  // px per ms, smoothed
       lastY = y; lastT = now;
-      const a = Math.max(-SWAY, Math.min(SWAY, v * 5));
-      for (const el of icons) {
-        if (el.classList.contains("on")) continue;
+      const a = Math.max(-SWAY, Math.min(SWAY, v * 8)), k = Math.abs(a) / SWAY, h = innerHeight || 1;
+      icons.forEach((el, i) => {
+        if (el.classList.contains("on")) return;
+        const b = el.getBoundingClientRect();
+        const pos = Math.max(-1, Math.min(1, ((b.top + b.height / 2) / h) * 2 - 1));  // -1 top .. 1 bottom
+        const rx = a + pos * POS * Math.max(k, .35);
         const st = el.style;
-        st.setProperty("--srx", a.toFixed(2) + "deg");
-        st.setProperty("--sg", Math.min(.8, Math.abs(a) / SWAY).toFixed(2));
-        st.setProperty("--gx", "50%");
-        st.setProperty("--gy", a > 0 ? "0%" : "100%");
-      }
+        st.setProperty("--srx", rx.toFixed(2) + "deg");
+        st.setProperty("--sry", ((i % 2 ? 1 : -1) * TWIST * k).toFixed(2) + "deg");
+        st.setProperty("--ss", (.06 * k).toFixed(3));
+        st.setProperty("--sg", Math.min(.9, .25 + k).toFixed(2));
+        st.setProperty("--gx", (50 + (i % 2 ? 20 : -20) * k).toFixed(1) + "%");
+        st.setProperty("--gy", rx > 0 ? "0%" : "100%");
+      });
     };
     const settle = () => {
       root.classList.remove("scrolling");
       v = 0; lastT = 0;
-      for (const el of icons) { el.style.setProperty("--srx", "0deg"); el.style.setProperty("--sg", "0"); }
+      for (const el of icons) {
+        const st = el.style;
+        st.setProperty("--srx", "0deg"); st.setProperty("--sry", "0deg"); st.setProperty("--ss", "0"); st.setProperty("--sg", "0");
+      }
     };
     // Once after loading, each icon nods once, in turn, so a page too short to scroll shows it too.
     icons.forEach((el, i) => setTimeout(() => {
