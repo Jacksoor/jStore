@@ -1,0 +1,28 @@
+# fdroidserver configuration for jApps.
+#
+# The signing entries (keystore, keystorepass, keypass, repo_keyalias) are NOT
+# here: scripts/publish.sh appends them at run time, pointing at environment
+# variables, so no key or password is ever committed.
+
+repo_url: https://jacksoor.github.io/jApps/repo
+repo_name: jApps
+repo_icon: icon.png
+repo_description: >-
+  Apps by Jacksoor. Free software, signed by the developer: the same APKs as
+  on GitHub, so you can switch between GitHub, Obtainium and jApps freely.
+
+archive_url: https://jacksoor.github.io/jApps/archive
+archive_name: jApps Archive
+archive_icon: icon.png
+archive_description: >-
+  Older versions of the apps in jApps.
+
+# Keep the newest 3 versions of each app in the main repo; older ones move to
+# the archive.
+archive_older: 3
+
+# Repo signing key fingerprint (SHA-256 of its certificate), as F-Droid
+# clients show it:
+#   CD90EDCD095EF14AFB3CA1563A3FD09BC9AA8001459F6A756B936AE5B790A737
+# The machine-readable copy lives in apps.yml (repo_fingerprint); publish.sh
+# stops if the keystore from the secrets doesn't match it.

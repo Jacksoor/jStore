@@ -1,0 +1,20 @@
+# The apps in jApps. scripts/publish.sh reads this file.
+#
+# For each app:
+#   id:        the applicationId; metadata/<id>.yml must exist
+#   repo:      its public GitHub repo (owner/name); releases are taken from here
+#   asset:     glob for the signed release APK attached to each GitHub release
+#   fastlane:  folder in that repo holding the fastlane metadata
+#              (<locale>/title.txt, full_description.txt, images/, changelogs/)
+#   keep:      how many of the newest releases to download (default 3)
+
+# SHA-256 of the jApps repo signing certificate. publish.sh refuses to sign
+# with any other key.
+repo_fingerprint: cd90edcd095ef14afb3ca1563a3fd09bc9aa8001459f6a756b936ae5b790a737
+
+apps:
+  - id: app.tessera.launcher
+    repo: Jacksoor/Tessera
+    asset: tessera-v*.apk
+    fastlane: fastlane/metadata/android
+    keep: 3

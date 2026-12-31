@@ -1,0 +1,17 @@
+# Name, summary, description, icon, screenshots and changelogs come from the
+# app repo's fastlane folder (see apps.yml); don't duplicate them here.
+Categories:
+  - Launcher
+  - Theming
+License: GPL-3.0-only
+AuthorName: Jacksoor
+WebSite: https://github.com/Jacksoor/Tessera
+SourceCode: https://github.com/Jacksoor/Tessera
+IssueTracker: https://github.com/Jacksoor/Tessera/issues
+Changelog: https://github.com/Jacksoor/Tessera/releases
+
+# Only APKs signed with Tessera's own release key are published.
+AllowedAPKSigningKeys: 1d442e6f88ea732b50eade108388f35ca3a514ec223f1b6716cc23d0dae5a153
+
+AutoUpdateMode: None
+UpdateCheckMode: None
