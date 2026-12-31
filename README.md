@@ -1,16 +1,16 @@
-# jApps
+# jStore
 
 An F-Droid repository for apps by Jacksoor. Free software, signed by the
 developer.
 
-**Website:** <https://jacksoor.github.io/jApps/>
+**Website:** <https://jacksoor.github.io/jStore/>
 
-## Add jApps to your app store
+## Add jStore to your app store
 
-On your phone, open <https://jacksoor.github.io/jApps/> and tap **Add to
+On your phone, open <https://jacksoor.github.io/jStore/> and tap **Add to
 F-Droid**, or scan the QR code there. You can also add it by hand:
 
-- **Address:** `https://jacksoor.github.io/jApps/repo`
+- **Address:** `https://jacksoor.github.io/jStore/repo`
 - **Fingerprint (SHA-256):**
   `CD90EDCD095EF14AFB3CA1563A3FD09BC9AA8001459F6A756B936AE5B790A737`
 
@@ -23,7 +23,7 @@ client for F-Droid repositories.
 
 **Obtainium:** you can follow a single app straight from its GitHub releases
 (the "Add to Obtainium" link next to each app on the website), or follow the
-whole jApps repository: in Obtainium add an app, pick the source
+whole jStore repository: in Obtainium add an app, pick the source
 "F-Droid third-party repo", and enter the address above.
 
 ## Apps
@@ -34,14 +34,14 @@ whole jApps repository: in Obtainium add an app, pick the source
 
 ## Same app, same signature
 
-jApps builds nothing. It publishes the signed release APKs from each app's
+jStore builds nothing. It publishes the signed release APKs from each app's
 GitHub releases page, unchanged. The apps keep their developer's signature,
-so you can switch between GitHub, Obtainium and jApps without uninstalling.
+so you can switch between GitHub, Obtainium and jStore without uninstalling.
 Before an APK goes into the repository, the publish script checks that it is
 the right app and that it is signed with the key listed in the app's
 `AllowedAPKSigningKeys`; if not, the run stops and nothing is published.
 
-jApps signs only its index (the list of apps) with its own key, shown above.
+jStore signs only its index (the list of apps) with its own key, shown above.
 
 ## How it works
 
@@ -68,7 +68,7 @@ the archive (`archive_older: 3` in `config.yml`).
 | `metadata/<appId>.yml` | the F-Droid fields fastlane doesn't cover: license, links, categories, allowed signing key |
 | `icon.png` | the repo icon (`scripts/make_icon.py` draws it) |
 | `scripts/publish.sh` | the whole build, shared by CI and local runs |
-| `scripts/japps.py` | helpers: reads `apps.yml`, checks APKs, writes the website |
+| `scripts/jstore.py` | helpers: reads `apps.yml`, checks APKs, writes the website |
 
 ## Add an app
 
@@ -83,12 +83,12 @@ the archive (`archive_older: 3` in `config.yml`).
    the "SHA-256 digest" line, lower case without colons).
 4. Push. The workflow publishes it.
 
-To publish right after a release, the app's release workflow can ping jApps:
+To publish right after a release, the app's release workflow can ping jStore:
 
 ```yaml
-- run: gh api repos/Jacksoor/jApps/dispatches -f event_type=app-released
+- run: gh api repos/Jacksoor/jStore/dispatches -f event_type=app-released
   env:
-    GH_TOKEN: ${{ secrets.JAPPS_DISPATCH_TOKEN }}  # fine-grained token with Contents: write on Jacksoor/jApps
+    GH_TOKEN: ${{ secrets.JAPPS_DISPATCH_TOKEN }}  # fine-grained token with Contents: write on Jacksoor/jStore
 ```
 
 ## Secrets
@@ -102,6 +102,9 @@ The workflow needs four repository secrets (Settings → Secrets and variables
 | `JAPPS_KEYSTORE_PASSWORD` | its store password |
 | `JAPPS_KEY_ALIAS` | `japps` |
 | `JAPPS_KEY_PASSWORD` | its key password |
+
+The secrets, the key alias and the keystore file keep the repository's first
+name, jApps.
 
 The keystore and its passwords are never committed. `publish.sh` refuses to
 sign with a key whose certificate doesn't match `repo_fingerprint` in
@@ -126,12 +129,12 @@ rotation): add the new certificate's SHA-256 to the app's
 `AllowedAPKSigningKeys` (it takes a list), publish, and remove the old one
 once no published version uses it.
 
-**The jApps repo key:** F-Droid clients pin the fingerprint when you add the
-repository, so a new key means everyone has to remove jApps and add it again.
+**The jStore repo key:** F-Droid clients pin the fingerprint when you add the
+repository, so a new key means everyone has to remove jStore and add it again.
 Only do this if the key is lost or leaked:
 
-1. Make a new keystore (`keytool -genkeypair -keystore japps.jks -storetype PKCS12
-   -alias japps -keyalg RSA -keysize 4096 -validity 10950`).
+1. Make a new keystore (`keytool -genkeypair -keystore jstore.jks -storetype PKCS12
+   -alias jstore -keyalg RSA -keysize 4096 -validity 10950`).
 2. Update the four secrets.
 3. Put the new fingerprint into `apps.yml` (`repo_fingerprint`), the comment in
    `config.yml`, and this README.

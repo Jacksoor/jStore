@@ -1,4 +1,4 @@
-# The apps in jApps. scripts/publish.sh reads this file.
+# The apps in jStore. scripts/publish.sh reads this file.
 #
 # For each app:
 #   id:        the applicationId; metadata/<id>.yml must exist
@@ -8,7 +8,7 @@
 #              (<locale>/title.txt, full_description.txt, images/, changelogs/)
 #   keep:      how many of the newest releases to download (default 3)
 
-# SHA-256 of the jApps repo signing certificate. publish.sh refuses to sign
+# SHA-256 of the jStore repo signing certificate. publish.sh refuses to sign
 # with any other key.
 repo_fingerprint: cd90edcd095ef14afb3ca1563a3fd09bc9aa8001459f6a756b936ae5b790a737
 

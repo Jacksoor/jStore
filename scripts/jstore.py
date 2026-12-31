@@ -2,11 +2,11 @@
 """Helpers for scripts/publish.sh. Run with the Python that has fdroidserver
 installed, always with -I (downloaded APKs and metadata are untrusted).
 
-  japps.py apps <apps.yml>                    one tab-separated line per app
-  japps.py fingerprint <apps.yml>             the expected repo fingerprint
-  japps.py verify-apk <apk> <app-id> <metadata.yml> <tag> <builds.tsv>
-  japps.py add-builds <metadata.yml> <builds.tsv>
-  japps.py landing <apps.yml> <config.yml> <repo-dir> <site-dir>
+  jstore.py apps <apps.yml>                    one tab-separated line per app
+  jstore.py fingerprint <apps.yml>             the expected repo fingerprint
+  jstore.py verify-apk <apk> <app-id> <metadata.yml> <tag> <builds.tsv>
+  jstore.py add-builds <metadata.yml> <builds.tsv>
+  jstore.py landing <apps.yml> <config.yml> <repo-dir> <site-dir>
 """
 import html
 import json
@@ -25,7 +25,7 @@ HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 def die(msg):
-    print(f"japps.py: {msg}", file=sys.stderr)
+    print(f"jstore.py: {msg}", file=sys.stderr)
     sys.exit(1)
 
 
@@ -161,7 +161,7 @@ def cmd_landing(apps_yml, config_yml, repo_dir, site_dir):
     for a in apps:
         pkg = index.get("packages", {}).get(a["id"])
         if not pkg:
-            print(f"japps.py: warning: {a['id']} is not in the index", file=sys.stderr)
+            print(f"jstore.py: warning: {a['id']} is not in the index", file=sys.stderr)
             continue
         meta = pkg.get("metadata", {})
         name = localized(meta.get("name")) or a["id"]
@@ -191,7 +191,7 @@ def cmd_landing(apps_yml, config_yml, repo_dir, site_dir):
     fp_pairs = "".join(f"<span>{fp[i:i + 2]}</span>" for i in range(0, len(fp), 2))
     page = fill(
         PAGE,
-        name=e(str(config.get("repo_name", "jApps"))),
+        name=e(str(config.get("repo_name", "jStore"))),
         description=e(" ".join(str(config.get("repo_description", "")).split())),
         fdroid_link=e(fdroid_link),
         add_url=e(add_url),

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the jApps repo icon: a lower-case "j" made of coloured tiles on a
+"""Draw the jStore repo icon: a lower-case "j" made of coloured tiles on a
 dark mosaic, in the same style as Tessera's icon.
 
 Usage: python3 -I scripts/make_icon.py icon.png   (needs Pillow)

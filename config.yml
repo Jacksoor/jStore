@@ -1,21 +1,21 @@
-# fdroidserver configuration for jApps.
+# fdroidserver configuration for jStore.
 #
 # The signing entries (keystore, keystorepass, keypass, repo_keyalias) are NOT
 # here: scripts/publish.sh appends them at run time, pointing at environment
 # variables, so no key or password is ever committed.
 
-repo_url: https://jacksoor.github.io/jApps/repo
-repo_name: jApps
+repo_url: https://jacksoor.github.io/jStore/repo
+repo_name: jStore
 repo_icon: icon.png
 repo_description: >-
   Apps by Jacksoor. Free software, signed by the developer: the same APKs as
-  on GitHub, so you can switch between GitHub, Obtainium and jApps freely.
+  on GitHub, so you can switch between GitHub, Obtainium and jStore freely.
 
-archive_url: https://jacksoor.github.io/jApps/archive
-archive_name: jApps Archive
+archive_url: https://jacksoor.github.io/jStore/archive
+archive_name: jStore Archive
 archive_icon: icon.png
 archive_description: >-
-  Older versions of the apps in jApps.
+  Older versions of the apps in jStore.
 
 # Keep the newest 3 versions of each app in the main repo; older ones move to
 # the archive.

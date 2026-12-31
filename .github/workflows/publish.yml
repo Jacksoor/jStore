@@ -1,4 +1,4 @@
-name: Publish jApps
+name: Publish jStore
 
 on:
   workflow_dispatch:

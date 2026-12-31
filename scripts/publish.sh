@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the jApps F-Droid repository and its landing page.
+# Build the jStore F-Droid repository and its landing page.
 # CI (.github/workflows/publish.yml) and local runs both use this script.
 #
 # Needs: bash, git, gh (logged in, or GH_TOKEN set), keytool, shasum or
@@ -30,7 +30,7 @@ SITE="$BUILD/site"
 log() { printf '\n==> %s\n' "$*"; }
 warn() { if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::warning::$*"; else echo "warning: $*" >&2; fi; }
 fail() { if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::error::$*"; else echo "error: $*" >&2; fi; exit 1; }
-helper() { "$PYTHON" -I "$ROOT/scripts/japps.py" "$@"; }
+helper() { "$PYTHON" -I "$ROOT/scripts/jstore.py" "$@"; }
 sha256() { if command -v sha256sum >/dev/null; then sha256sum | cut -d' ' -f1; else shasum -a 256 | cut -d' ' -f1; fi; }
 
 for v in JAPPS_KEYSTORE_PASSWORD JAPPS_KEY_ALIAS JAPPS_KEY_PASSWORD; do
