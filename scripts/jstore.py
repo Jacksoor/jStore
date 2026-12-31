@@ -361,6 +361,9 @@ PAGE = """<!doctype html>
   .tilt.on::after { opacity:1; transition:opacity .2s ease; }
   /* Under a finger the icon grows well past it, so the tilt and the light stay visible. */
   .tilt.on.touch { --lift:-14px; --sc:1.5; z-index:5; box-shadow:0 30px 44px -16px rgba(15,23,42,.65); }
+  .tilt.on.touch.tap { --lift:-6px; --sc:1.18; }
+  /* A mouse click presses the hovering icon in. */
+  .tilt.on:not(.touch):active { --lift:0px; --sc:.97; transition:transform .08s ease-out, box-shadow .2s ease; }
   .scrolling .tilt:not(.on) { transition:transform .18s ease-out, box-shadow .45s ease; }
   .scrolling .tilt:not(.on)::after { transition:opacity .18s ease-out; }
   .hero .tilt { width:96px; height:96px; }
@@ -508,9 +511,16 @@ PAGE = """<!doctype html>
         if (Math.hypot(sx - px, sy - py) > SLOP) stop();
       }
     });
-    for (const t of ["pointerup", "pointercancel"]) {
-      el.addEventListener(t, e => { if (e.pointerType === "touch") stop(); });
-    }
+    // A quick tap gives a short bounce towards where it landed.
+    el.addEventListener("pointerup", e => {
+      if (e.pointerType !== "touch") return;
+      if (!timer) return stop();
+      clearTimeout(timer); timer = 0;
+      start(e.clientX, e.clientY, true);
+      el.classList.add("tap");
+      setTimeout(() => { stop(); el.classList.remove("tap"); }, 170);
+    });
+    el.addEventListener("pointercancel", e => { if (e.pointerType === "touch") stop(); });
     // Once the tilt holds the finger, the page doesn't scroll and no long-press menu opens.
     el.addEventListener("touchmove", e => { if (on && e.cancelable) e.preventDefault(); }, { passive: false });
     el.addEventListener("contextmenu", e => { if (on || timer) e.preventDefault(); });
